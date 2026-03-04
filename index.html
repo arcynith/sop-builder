@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SOP Builder — Standar Prosedur Operasi</title>
+    <meta
+      name="description"
+      content="Buat SOP sederhana yang terstruktur dan bisa dicetak."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #f0f4f8;
+        --card: #fff;
+        --ink: #1a202c;
+        --dim: #718096;
+        --line: #cbd5e0;
+        --teal: #319795;
+        --teal-light: #e6fffa;
+        --red: #e53e3e;
+        --orange: #dd6b20;
+        --font: "Plus Jakarta Sans", sans-serif;
+        --mono: "Fira Mono", monospace;
+        --space-sm: clamp(8px, 2vw, 16px);
+        --space-md: clamp(16px, 3vw, 24px);
+        --space-lg: clamp(24px, 4vw, 40px);
+        --radius: 10px;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        font-size: clamp(14px, 1.6vw, 16px);
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 5vw, 60px);
+      }
+
+      header {
+        padding: var(--space-lg) 0 var(--space-md);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 38px);
+        font-weight: 800;
+        letter-spacing: -0.5px;
+      }
+      h1 span {
+        color: var(--teal);
+      }
+      .subtitle {
+        color: var(--dim);
+        font-size: 13px;
+      }
+      .header-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .h-btn {
+        padding: 10px 18px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 44px;
+        color: var(--dim);
+        transition: all 0.2s;
+      }
+      .h-btn:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      .h-btn.primary {
+        background: var(--teal);
+        color: #fff;
+        border-color: var(--teal);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: var(--space-md);
+        margin-bottom: var(--space-md);
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: var(--space-md);
+        color: var(--teal);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .field {
+        margin-bottom: var(--space-sm);
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--dim);
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        padding: 10px 12px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font-family: var(--font);
+        font-size: 14px;
+        color: var(--ink);
+        outline: none;
+        min-height: 44px;
+      }
+      .field textarea {
+        min-height: 60px;
+        resize: vertical;
+      }
+      .field input:focus,
+      .field textarea:focus {
+        border-color: var(--teal);
+      }
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      @media (max-width: 480px) {
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Steps */
+      .step {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: var(--space-md);
+        margin-bottom: 8px;
+        position: relative;
+      }
+      .step-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .step-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--teal);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .step input {
+        flex: 1;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        outline: none;
+        background: var(--card);
+        min-height: 36px;
+        font-family: var(--font);
+      }
+      .step textarea {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 13px;
+        color: var(--ink);
+        outline: none;
+        background: var(--card);
+        min-height: 60px;
+        resize: vertical;
+        font-family: var(--font);
+      }
+      .step input:focus,
+      .step textarea:focus {
+        border-color: var(--teal);
+      }
+      .step-del {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: none;
+        border: none;
+        color: var(--dim);
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s;
+        padding: 4px;
+      }
+      .step:hover .step-del {
+        opacity: 1;
+      }
+      .step-del:hover {
+        color: var(--red);
+      }
+
+      .btn-add-step {
+        width: 100%;
+        padding: 10px;
+        background: transparent;
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        color: var(--dim);
+        cursor: pointer;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 44px;
+        transition: all 0.2s;
+      }
+      .btn-add-step:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+
+      /* Print */
+      @media print {
+        body {
+          background: #fff;
+          font-size: 12px;
+        }
+        header,
+        .h-btn,
+        .btn-add-step,
+        .step-del,
+        .badge,
+        .subtitle {
+          display: none !important;
+        }
+        .card {
+          box-shadow: none;
+          border: 1px solid #ddd;
+        }
+        .step {
+          background: #fafafa;
+          page-break-inside: avoid;
+        }
+        .print-header {
+          display: block !important;
+        }
+      }
+      .print-header {
+        display: none;
+        text-align: center;
+        border-bottom: 2px solid #000;
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+      .print-header h2 {
+        font-size: 20px;
+      }
+      .print-header p {
+        font-size: 12px;
+        color: #666;
+        margin-top: 4px;
+      }
+
+      footer {
+        padding: var(--space-lg) 0;
+        border-top: 1px solid var(--line);
+        text-align: center;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      @media print {
+        footer {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <div class="badge">
+            <i data-lucide="file-text" style="width: 12px; height: 12px"></i>
+            PROJECT #46 — PRODUKTIVITAS
+          </div>
+          <h1>SOP <span>Builder</span></h1>
+          <p class="subtitle">Standar Prosedur Operasi yang terstruktur</p>
+        </div>
+        <div class="header-actions">
+          <button class="h-btn" onclick="window.print()">
+            <i data-lucide="printer" style="width: 14px; height: 14px"></i>
+            Cetak</button
+          ><button class="h-btn primary" onclick="saveSOP()">
+            <i data-lucide="save" style="width: 14px; height: 14px"></i> Simpan
+          </button>
+        </div>
+      </header>
+
+      <div class="print-header">
+        <h2 id="printTitle"></h2>
+        <p id="printMeta"></p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i data-lucide="info" style="width: 16px; height: 16px"></i> Informasi
+          SOP
+        </div>
+        <div class="field">
+          <label>Judul SOP</label
+          ><input
+            type="text"
+            id="sopTitle"
+            placeholder="Contoh: Prosedur Penerimaan Barang"
+            oninput="updatePrint()"
+          />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Departemen</label
+            ><input
+              type="text"
+              id="sopDept"
+              placeholder="Gudang / Operasional"
+            />
+          </div>
+          <div class="field">
+            <label>Versi</label><input type="text" id="sopVer" value="1.0" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Dibuat Oleh</label
+            ><input type="text" id="sopAuthor" placeholder="Nama" />
+          </div>
+          <div class="field">
+            <label>Tanggal</label><input type="date" id="sopDate" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Tujuan</label
+          ><textarea
+            id="sopPurpose"
+            placeholder="Jelaskan tujuan SOP ini..."
+          ></textarea>
+        </div>
+        <div class="field">
+          <label>Cakupan</label
+          ><textarea
+            id="sopScope"
+            placeholder="Siapa yang terlibat dan area apa yang dicakup?"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <i data-lucide="list-ordered" style="width: 16px; height: 16px"></i>
+          Langkah-Langkah
+        </div>
+        <div id="stepsList"></div>
+        <button class="btn-add-step" onclick="addStep()">
+          <i data-lucide="plus" style="width: 14px; height: 14px"></i> Tambah
+          Langkah
+        </button>
+      </div>
+
+      <footer>&copy; 2026 SOP Builder</footer>
+    </div>
+    <script>
+      lucide.createIcons();
+      const KEY = "sop_builder";
+      let data = { info: {}, steps: [{ title: "", desc: "" }] };
+
+      function load() {
+        const s = localStorage.getItem(KEY);
+        if (s)
+          try {
+            data = JSON.parse(s);
+          } catch (e) {}
+        if (data.info) {
+          document.getElementById("sopTitle").value = data.info.title || "";
+          document.getElementById("sopDept").value = data.info.dept || "";
+          document.getElementById("sopVer").value = data.info.ver || "1.0";
+          document.getElementById("sopAuthor").value = data.info.author || "";
+          document.getElementById("sopDate").value = data.info.date || "";
+          document.getElementById("sopPurpose").value = data.info.purpose || "";
+          document.getElementById("sopScope").value = data.info.scope || "";
+        }
+      }
+
+      function saveSOP() {
+        data.info = {
+          title: document.getElementById("sopTitle").value,
+          dept: document.getElementById("sopDept").value,
+          ver: document.getElementById("sopVer").value,
+          author: document.getElementById("sopAuthor").value,
+          date: document.getElementById("sopDate").value,
+          purpose: document.getElementById("sopPurpose").value,
+          scope: document.getElementById("sopScope").value,
+        };
+        data.steps = [];
+        document.querySelectorAll(".step").forEach((s) => {
+          data.steps.push({
+            title: s.querySelector("input").value,
+            desc: s.querySelector("textarea").value,
+          });
+        });
+        localStorage.setItem(KEY, JSON.stringify(data));
+        alert("SOP tersimpan!");
+      }
+
+      function updatePrint() {
+        document.getElementById("printTitle").textContent =
+          document.getElementById("sopTitle").value || "SOP";
+        document.getElementById("printMeta").textContent = [
+          document.getElementById("sopDept").value,
+          `v${document.getElementById("sopVer").value}`,
+          document.getElementById("sopDate").value,
+        ]
+          .filter(Boolean)
+          .join(" • ");
+      }
+
+      function addStep() {
+        data.steps.push({ title: "", desc: "" });
+        renderSteps();
+      }
+      function delStep(i) {
+        data.steps.splice(i, 1);
+        renderSteps();
+      }
+
+      function renderSteps() {
+        const el = document.getElementById("stepsList");
+        el.innerHTML = data.steps
+          .map(
+            (s, i) =>
+              `<div class="step"><div class="step-header"><div class="step-num">${i + 1}</div><input type="text" value="${s.title}" placeholder="Judul langkah" onchange="data.steps[${i}].title=this.value"></div><textarea placeholder="Deskripsi detail langkah ini..." onchange="data.steps[${i}].desc=this.value">${s.desc}</textarea><button class="step-del" onclick="delStep(${i})"><i data-lucide="x" style="width:14px;height:14px"></i></button></div>`,
+          )
+          .join("");
+        lucide.createIcons();
+      }
+
+      document.getElementById("sopDate").value = new Date()
+        .toISOString()
+        .split("T")[0];
+      load();
+      renderSteps();
+      updatePrint();
+    </script>
+  </body>
+</html>
